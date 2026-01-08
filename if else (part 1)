@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esercizio Shop - If/Else</title>
+</head>
+<style>
+body{margin: 0%;
+    padding:0%;  
+    background-image: url(https://p0.piqsels.com/preview/73/280/970/4k-wallpaper-boutique-business-clothes.jpg); 
+    background-size: 964px 507px;
+}
+p {padding: 8px;
+  font-family: 'Arial', sans-serif;
+  font-size:larger;
+  letter-spacing:2px;
+    text-align: center;
+}
+h1 {text-align: center;
+     font-family: 'Arial', sans-serif;
+     font-size:xx-large;
+     color: white;
+     text-shadow: 2px 2px 4px #000000;
+
+    }
+    label {font-family: 'Arial', sans-serif;
+            font-size:x-large;
+            color: white;
+            text-shadow: 1px 1px 2px #000000;
+           
+}
+button {
+    border: none;
+    padding:10px;
+    background: rgb(221, 209, 139);
+    border-radius:10px;
+    font-size:large;
+    position: relative;
+}
+  
+
+
+
+
+
+div {    
+    text-align: center;
+    background-color: rgba(240, 248, 255, 0.623);
+    padding: 20px;
+    font-size: xx-large;
+    
+}
+</style>
+</head>
+<body onload="divpopup()">
+    <div>
+    <p>Benvenuto nel nostro negozio online!</p>
+    </div>
+    <h1>Scegli il tuo prodotto preferito</h1>
+     <label>Scegli ora (best seller)</label><br>
+    <select id="best seller">
+        <option value="Scarpe">Sneakers</option>
+        <option value="Maglie">T-shirts</option>
+        <option value="giubotti">Cappotti</option>
+    </select>
+    <br><br>
+    <input type="submit" onclick="miinteressa()" value="Scopri">
+    <a href="pagina2.html" style="display:inline-block;margin-left:8px;padding:6px 10px;background:#eee;border-radius:4px;text-decoration:none;color:#000">Prosegui!</a>
+  <div>
+    <hr> 
+  <p id="output"></p>
+ 
+  
+
+    
+    <script>
+     function miinteressa() {
+        var preferenza = document.getElementById("best seller").value;
+              
+            if (preferenza === "Scarpe") {
+                output.innerHTML = "Le sneakers sono comode e alla moda!";
+            }
+              
+           else if (preferenza === "Maglie") {
+              output.innerHTML = "Le T-shirts sono comode e alla moda!";
+           }
+
+           else {
+              output.innerHTML = "I cappotti sono caldi e alla moda!";
+           }
+
+     }
+
+    </script>
+  </div>
+</body>
+
+</html>
