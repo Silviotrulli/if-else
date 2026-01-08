@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento</title>
+<style>
+body {background-color: rgb(146, 8, 226);}
+h1 {text-align: center;}
+#popup {width:350px;
+        height:350px;
+        position: relative;
+        left: 25%;
+        top: 200px;
+        border-radius:15px;
+        display:none;
+
+}
+#popup img{width:350px;
+           height:350px;
+           border-radius:15px;
+}
+#popup #close{position:absolute;
+              top:1px;
+              left:96%;
+              color:white;
+              cursor: pointer;
+              display: none;
+}
+#layer {background-color: rgb(146, 8, 226); padding: 20px;}
+
+#popup #form {position:absolute;
+              left: 40px;
+              bottom: 80px;
+}
+#invia {border: none;
+        padding:10px;
+        background: orange;
+        border-radius:10px;
+    }
+#invia:hover {
+    background: darkorange;
+}    
+
+#popupminore {width:350px;
+        height:350px;
+        position: relative;
+        left: 25%;
+        top: 200px;
+        border-radius:15px;
+        display:none;
+        background-color: rgb(255, 0, 0);
+        color:red;
+}
+#popupminore p{
+              position:absolute;
+              left: 10px;
+              bottom: 80px;
+              font-size: 20px;
+}
+
+#paymentForm {
+    max-width: 500px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#paymentForm label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+#paymentForm input[type="text"],
+#paymentForm input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+#paymentForm input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: orange;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#paymentForm input[type="submit"]:hover {
+    background-color: darkorange;
+}
+p {font-size: large;
+   font-family: 'Arial', sans-serif;
+   color: black;
+   position:  center;
+}
+div {    
+    text-align: center;
+    background-color: rgba(240, 248, 255, 0.623);
+    padding: 20px;
+    font-size: xx-large;
+    
+}
+</style>
+
+</head>
+<body onload="divpopup()">
+   
+ <div id="layer">
+    <h1>Pagamento Sicuro</h1> 
+    <div>
+    <p>Inserisci le tue credenziali di pagamento per completare l'acquisto. Tutti i dati sono protetti e criptati.</p>
+    </div>
+    <div id="paymentForm">
+        <label for="nome">Nome Titolare Carta</label>
+        <input type="text" id="nome" placeholder="Mario Rossi">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="mario@email.com">
+
+        <label for="carta">Numero Carta</label>
+        <input type="text" id="carta" placeholder="1234 5678 9012 3456">
+
+        <label for="scadenza">Data Scadenza (MM/YY)</label>
+        <input type="text" id="scadenza" placeholder="12/25">
+
+        <label for="cvv">CVV</label>
+        <input type="text" id="cvv" placeholder="123">
+
+        <input type="submit" id="invia" onclick="eta()" value="Paga Ora">
+    </div>
+ </div>
+
+<div id="popup">
+ <span id="close" onclick="chiudi()" >X</span>    
+ <img src="https://www.mrw.it/wp-content/uploads/2025/09/Depositphotos_679934528_S-1000x580.webp">
+  <div id="form">
+ <label style="color:white">Inserisci l'eta</label><br>  
+ <input type="number" id="verifica"><br><br>  
+ <input type="submit" id="invia" onclick="eta()" value="Invia"> 
+  </div> 
+</div>    
+
+<div id="popupminore">
+    <p>Sei minorenne non puoi proseguire con il pagamento</p>
+</div>
+
+<script>
+function eta() {    
+  var etainserita = verifica.value;
+   if (etainserita>=18) { 
+        popup.style.display = "none";
+        layer.style.filter = "blur(0px)";
+        close.style.display = "block";
+  }
+   else {
+       popup.style.display = "none";
+       layer.style.filter = "blur(20px)";
+       popupminore.style.display = "block";
+   }
+}
+ 
+function divpopup() {
+     popup.style.display = "block";
+     layer.style.filter = "blur(20px)";
+}
+
+function chiudi() {
+     popup.style.display = "none";
+     layer.style.filter = "blur(0px)";
+}
+</script>
+
+</body>
+</html>
